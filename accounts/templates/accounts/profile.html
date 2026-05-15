@@ -1,0 +1,21 @@
+{% extends 'pages/base.html' %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body text-center">
+        {% if user.profile.avatar %}
+            <img src="{{ user.profile.avatar.url }}" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+        {% endif %}
+        <h2>{{ user.username }}</h2>
+        <p class="text-muted">{{ user.email }}</p>
+        <hr>
+        <p><strong>Nombre:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Bio:</strong> {{ user.profile.bio }}</p>
+        {% if user.profile.link %}
+            <p><a href="{{ user.profile.link }}" target="_blank">Mi Sitio/Canal</a></p>
+        {% endif %}
+        <a href="{% url 'profile_edit' %}" class="btn btn-primary mt-3">Editar Perfil</a>
+        
+        <a href="{% url 'password_change' %}" class="btn btn-outline-warning mt-3">Cambiar Contraseña</a>
+    </div>
+</div>
+{% endblock %}

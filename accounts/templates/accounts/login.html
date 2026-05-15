@@ -1,0 +1,22 @@
+{% extends 'pages/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-5">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg mt-3">Ingresar</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3 text-muted small">
+                    ¿No tenés cuenta? <a href="{% url 'registro' %}">Registrate acá</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

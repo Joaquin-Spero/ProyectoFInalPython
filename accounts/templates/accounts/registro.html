@@ -1,0 +1,36 @@
+{% extends 'pages/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Crear Cuenta</h2>
+                
+                {% if form.errors %}
+                    <div class="alert alert-danger shadow-sm">
+                        <strong>¡Atención!</strong> Revisá los siguientes errores:
+                        <ul class="mb-0 mt-2">
+                        {% for field in form %}
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg mt-3">Registrarme</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p class="text-muted small">¿Ya tenés cuenta? <a href="{% url 'login' %}">Iniciá sesión</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

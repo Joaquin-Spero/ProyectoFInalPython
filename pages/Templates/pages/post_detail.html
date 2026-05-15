@@ -1,0 +1,30 @@
+{% extends 'pages/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    {% if post.image %}
+    <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="max-height: 500px; object-fit: cover;">
+    {% endif %}
+    <div class="card-body">
+        <h1 class="card-title fw-bold">{{ post.title }}</h1>
+        <h4 class="text-muted mb-4">{{ post.subtitle }}</h4>
+        
+        <div class="card-text mb-5">
+            {{ post.content|safe }}
+        </div>
+        
+        <p class="text-muted small border-top pt-3">
+            Publicado por <strong>{{ post.author.username }}</strong> el {{ post.date_published }}
+        </p>
+
+       <div class="mt-4">
+            <a href="{% url 'pages_list' %}" class="btn btn-secondary">Volver al listado</a>
+            
+            {% if user == post.author %}
+                <a href="{% url 'post_update' post.pk %}" class="btn btn-warning ms-2">Editar</a>
+                <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger ms-2">Borrar</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
